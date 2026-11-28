@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventify - Temukan Event Terbaikmu</title>
+  <meta name="description" content="Eventify: platform event perusahaan, pameran, hiburan dan budaya, olahraga, dan sosial.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="style (2).css" rel="stylesheet">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-smooth-scroll="true" tabindex="0">
+
+  <!-- Loading animation -->
+  <div id="preloader" aria-hidden="true">
+    <div class="loader-mark"><i class="bi bi-stars"></i>Eventify</div>
+    <div class="loader-line"></div>
+  </div>
+
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <div id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR============ -->
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top nav-eventify">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="#home">
+        <i class="bi bi-stars"></i> Eventify
+      </a>
+      <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Buka menu">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link" href="#event">Event</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pembicara">Pembicara</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rundown">Rundown</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lokasi">Lokasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#daftar">Daftar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ucapan">Ucapan</a></li>
+        </ul>
+        <button type="button" class="btn btn-gold" id="navAuthBtn">Daftar sekarang</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ============ HERO============ -->
+    <header id="home" class="hero">
+      <canvas id="heroParticles" aria-hidden="true"></canvas>
+      <span class="float-shape shape-a" data-speed="0.18"></span>
+      <span class="float-shape shape-b" data-speed="-0.12"></span>
+      <div class="container hero-inner">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-7">
+            <p class="hero-kicker" data-aos="fade-up">Platform event untuk generasi yang suka berkumpul</p>
+            <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">Malam yang kamu tunggu, ada di sini.</h1>
+            <p class="hero-typing" data-aos="fade-up" data-aos-delay="200">
+              Cari event <span id="typed" class="typed-text"></span><span class="typed-cursor">|</span>
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-aos="fade-up" data-aos-delay="300">
+              <a href="#event" class="btn btn-gold btn-lg">Jelajahi event</a>
+              <a href="#countdown" class="btn btn-outline-light btn-lg btn-ghost">Lihat Gala Night</a>
+            </div>
+          </div>
+          <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="300">
+            <div class="hero-card">
+              <span class="badge-gold">Event terdekat</span>
+              <h2 class="hero-card-title">Eventify Gala Night 2026</h2>
+              <ul class="hero-card-list">
+                <li><i class="bi bi-calendar3"></i> Sabtu, 12 Desember 2026</li>
+                <li><i class="bi bi-clock"></i> 19.00 WIB</li>
+                <li><i class="bi bi-geo-alt"></i> Hotel Indonesia Kempinski, Jakarta</li>
+              </ul>
+              <button type="button" class="btn btn-gold w-100 btn-select-ticket-hero" data-bs-toggle="modal" data-bs-target="#ticketModal"><i class="bi bi-ticket-perforated"></i> Pilih tiket</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Event Perusahaan</span><i class="bi bi-diamond-fill"></i>
+          <span>Pameran</span><i class="bi bi-diamond-fill"></i>
+          <span>Hiburan &amp; Budaya</span><i class="bi bi-diamond-fill"></i>
+          <span>Olahraga</span><i class="bi bi-diamond-fill"></i>
+          <span>Event Sosial</span><i class="bi bi-diamond-fill"></i>
+          <span>Event Perusahaan</span><i class="bi bi-diamond-fill"></i>
+          <span>Pameran</span><i class="bi bi-diamond-fill"></i>
+          <span>Hiburan &amp; Budaya</span><i class="bi bi-diamond-fill"></i>
+          <span>Olahraga</span><i class="bi bi-diamond-fill"></i>
+          <span>Event Sosial</span><i class="bi bi-diamond-fill"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============TENTANG ACARA ============ -->
+    <section id="tentang" class="section sec-light">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6" data-aos="fade-right">
+            <h2 class="sec-title">Satu tempat untuk semua jenis event.</h2>
+            <p class="sec-text">Eventify mengumpulkan event perusahaan, pameran, konser, pertandingan, hingga kegiatan sosial dalam satu halaman. Kamu bisa melihat jadwal, membaca detailnya, menyimpannya ke kalender, lalu mendaftar tanpa pindah-pindah aplikasi.</p>
+            <div class="row g-3 mt-2">
+              <div class="col-sm-6">
+                <div class="about-item">
+                  <i class="bi bi-bullseye"></i>
+                  <h3>Tujuan</h3>
+                  <p>Mempertemukan penyelenggara dan peserta dengan cara yang cepat, jelas, dan menyenangkan.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="about-item">
+                  <i class="bi bi-people"></i>
+                  <h3>Target audiens</h3>
+                  <p>Mahasiswa, pekerja muda, kreator, dan siapa pun yang suka datang ke acara seru.</p>
+                </div>
+              </div>
+            </div>
+            <div class="stats-row">
+              <div><span class="stat-num" data-count="120" data-suffix="+">0</span><span class="stat-label">Event setiap tahun</span></div>
+              <div><span class="stat-num" data-count="48000" data-suffix="+">0</span><span class="stat-label">Peserta terdaftar</span></div>
+              <div><span class="stat-num" data-count="5">0</span><span class="stat-label">Kategori event</span></div>
+            </div>
+          </div>
+
+          <!-- Carousel galeri -->
+          <div class="col-lg-6" data-aos="fade-left">
+            <div id="galleryCarousel" class="carousel slide gallery-carousel" data-bs-ride="carousel">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="0" class="active" aria-label="Foto 1"></button>
+                <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="1" aria-label="Foto 2"></button>
+                <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="2" aria-label="Foto 3"></button>
+              </div>
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="assets/konser.jpg" class="d-block w-100 img-fluid" alt="Penonton konser" onerror="this.style.opacity=0">
+                  <div class="carousel-caption text-white"><p>Konser dan pertunjukan live</p></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/seminar.jpg" class="d-block w-100 img-fluid" alt="Konferensi bisnis" onerror="this.style.opacity=0">
+                  <div class="carousel-caption text-white"><p>Konferensi dan summit</p></div>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/lari.jpg" class="d-block w-100 img-fluid" alt="Pelari di lintasan" onerror="this.style.opacity=0">
+                  <div class="carousel-caption text-white"><p>Lari, olahraga, dan komunitas</p></div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Sebelumnya</span></button>
+              <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Berikutnya</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============COUNTDOWN============ -->
+    <section id="countdown" class="section countdown-sec">
+      <div class="container text-center">
+        <h2 class="sec-title" data-aos="zoom-in">Eventify Gala Night 2026 dimulai dalam</h2>
+        <p class="sec-text mx-auto" data-aos="fade-up">Malam penghargaan dan jamuan makan untuk kreator, pelaku usaha, dan komunitas pilihan.</p>
+        <div class="row g-3 justify-content-center mt-4" id="countdownBox" data-target="2026-12-12T19:00:00+07:00">
+          <div class="col-6 col-md-3 col-lg-2"><div class="count-box"><span class="count-num" id="cdDays">00</span><span class="count-label">Hari</span></div></div>
+          <div class="col-6 col-md-3 col-lg-2"><div class="count-box"><span class="count-num" id="cdHours">00</span><span class="count-label">Jam</span></div></div>
+          <div class="col-6 col-md-3 col-lg-2"><div class="count-box"><span class="count-num" id="cdMinutes">00</span><span class="count-label">Menit</span></div></div>
+          <div class="col-6 col-md-3 col-lg-2"><div class="count-box"><span class="count-num" id="cdSeconds">00</span><span class="count-label">Detik</span></div></div>
+        </div>
+        <p id="cdDone" class="count-done d-none">Acara sedang berlangsung atau sudah selesai. Pantau event berikutnya di bawah.</p>
+        <div class="mt-5" data-aos="fade-up">
+          <button type="button" class="btn btn-gold btn-lg btn-select-ticket-hero" data-bs-toggle="modal" data-bs-target="#ticketModal"><i class="bi bi-ticket-perforated"></i> Pilih tiket Gala Night</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============DETAIL ACARA ============ -->
+    <section id="event" class="section sec-dark">
+      <div class="container">
+        <div class="sec-head" data-aos="fade-up">
+          <h2 class="sec-title">Event yang akan datang</h2>
+          <p class="sec-text">Pilih kategori, lihat detailnya, lalu simpan ke kalendermu.</p>
+        </div>
+
+        <div class="filter-bar" data-aos="fade-up" role="group" aria-label="Filter kategori event">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="perusahaan">Perusahaan</button>
+          <button class="filter-btn" data-filter="pameran">Pameran</button>
+          <button class="filter-btn" data-filter="hiburan">Hiburan &amp; Budaya</button>
+          <button class="filter-btn" data-filter="olahraga">Olahraga</button>
+          <button class="filter-btn" data-filter="sosial">Sosial</button>
+        </div>
+
+        <div class="row g-4" id="eventGrid">
+
+          <div class="col-md-6 col-lg-4 event-item" data-category="perusahaan" data-aos="fade-up">
+            <article class="event-card">
+              <div class="event-img">
+                <i class="bi bi-briefcase event-fallback"></i>
+                <img src="assets/event1.jpg" class="img-fluid" alt="Indonesia Business Summit" loading="lazy" onerror="this.style.opacity=0">
+                <span class="event-tag">Perusahaan</span>
+              </div>
+              <div class="event-body">
+                <h3 class="event-name">Indonesia Business Summit 2026</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar3"></i> 28 November 2026</li>
+                  <li><i class="bi bi-clock"></i> 09.00 - 17.00 WIB</li>
+                  <li><i class="bi bi-geo-alt"></i> Jakarta Convention Center</li>
+                </ul>
+                <div class="event-foot">
+                  <span class="event-price">Rp 450.000</span>
+                  <button class="btn btn-sm btn-gold btn-detail"
+                    data-bs-toggle="modal" data-bs-target="#eventModal"
+                    data-title="Indonesia Business Summit 2026" data-category="Event Perusahaan"
+                    data-date="28 November 2026" data-time="09.00 - 17.00 WIB"
+                    data-venue="Jakarta Convention Center, Jakarta" data-price="Rp 450.000"
+                    data-img="assets/event1.jpg"
+                    data-start="20261128T090000" data-end="20261128T170000"
+                    data-desc="Satu hari penuh untuk membahas strategi bisnis, transformasi digital, dan kepemimpinan. Ada sesi panel, workshop kecil, dan ruang networking dengan para pendiri dan eksekutif.">Detail</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 event-item" data-category="pameran" data-aos="fade-up" data-aos-delay="100">
+            <article class="event-card">
+              <div class="event-img">
+                <i class="bi bi-gem event-fallback"></i>
+                <img src="assets/event2.jpg" class="img-fluid" alt="Aurum Jewelry and Fashion Expo" loading="lazy" onerror="this.style.opacity=0">
+                <span class="event-tag">Pameran</span>
+              </div>
+              <div class="event-body">
+                <h3 class="event-name">Aurum Jewelry &amp; Fashion Expo</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar3"></i> 4 - 6 Desember 2026</li>
+                  <li><i class="bi bi-clock"></i> 10.00 - 21.00 WIB</li>
+                  <li><i class="bi bi-geo-alt"></i> Museum Nasional Indonesia</li>
+                </ul>
+                <div class="event-foot">
+                  <span class="event-price">Rp 150.000</span>
+                  <button class="btn btn-sm btn-gold btn-detail"
+                    data-bs-toggle="modal" data-bs-target="#eventModal"
+                    data-title="Aurum Jewelry &amp; Fashion Expo" data-category="Pameran"
+                    data-date="4 - 6 Desember 2026" data-time="10.00 - 21.00 WIB"
+                    data-venue="Museum Nasional Indonesia, Jakarta" data-price="Rp 150.000"
+                    data-img="assets/event2.jpg"
+                    data-start="20261204T100000" data-end="20261206T210000"
+                    data-desc="Pameran perhiasan, fashion, dan seni kelas atas dari desainer lokal dan internasional. Ada pertunjukan runway tiap malam dan sesi bertemu langsung dengan para perancang.">Detail</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 event-item" data-category="hiburan" data-aos="fade-up" data-aos-delay="200">
+            <article class="event-card">
+              <div class="event-img">
+                <i class="bi bi-music-note-beamed event-fallback"></i>
+                <img src="assets/event3.jpg" class="img-fluid" alt="Nada Senja Live Concert" loading="lazy" onerror="this.style.opacity=0">
+                <span class="event-tag">Hiburan</span>
+              </div>
+              <div class="event-body">
+                <h3 class="event-name">Nada Senja Live Concert</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar3"></i> 19 Desember 2026</li>
+                  <li><i class="bi bi-clock"></i> 19.30 WIB</li>
+                  <li><i class="bi bi-geo-alt"></i> Istora Senayan, Jakarta</li>
+                </ul>
+                <div class="event-foot">
+                  <span class="event-price">Rp 350.000</span>
+                  <button class="btn btn-sm btn-gold btn-detail"
+                    data-bs-toggle="modal" data-bs-target="#eventModal"
+                    data-title="Nada Senja Live Concert" data-category="Hiburan"
+                    data-date="19 Desember 2026" data-time="19.30 WIB"
+                    data-venue="Istora Senayan, Jakarta" data-price="Rp 350.000"
+                    data-img="assets/event3.jpg"
+                    data-start="20261219T193000" data-end="20261219T230000"
+                    data-desc="Konser akustik dan band dengan lima penampil dari skena musik indie dan pop. Panggung dibuat intim, dengan tata cahaya hangat dan area santai di belakang festival.">Detail</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 event-item" data-category="hiburan" data-aos="fade-up">
+            <article class="event-card">
+              <div class="event-img">
+                <i class="bi bi-palette event-fallback"></i>
+                <img src="assets/event4.jpg" class="img-fluid" alt="Festival Budaya Nusantara" loading="lazy" onerror="this.style.opacity=0">
+                <span class="event-tag">Budaya</span>
+              </div>
+              <div class="event-body">
+                <h3 class="event-name">Festival Budaya Nusantara</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar3"></i> 16 Januari 2027</li>
+                  <li><i class="bi bi-clock"></i> 13.00 - 22.00 WIB</li>
+                  <li><i class="bi bi-geo-alt"></i> Taman Ismail Marzuki</li>
+                </ul>
+                <div class="event-foot">
+                  <span class="event-price">Rp 75.000</span>
+                  <button class="btn btn-sm btn-gold btn-detail"
+                    data-bs-toggle="modal" data-bs-target="#eventModal"
+                    data-title="Festival Budaya Nusantara" data-category="Hiburan &amp; Budaya"
+                    data-date="16 Januari 2027" data-time="13.00 - 22.00 WIB"
+                    data-venue="Taman Ismail Marzuki, Jakarta" data-price="Rp 75.000"
+                    data-img="assets/event4.jpg"
+                    data-start="20270116T130000" data-end="20270116T220000"
+                    data-desc="Tari, musik tradisional, kuliner daerah, dan pasar kerajinan dari berbagai provinsi. Cocok untuk datang bersama teman atau keluarga dan mencoba hal baru.">Detail</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 event-item" data-category="olahraga" data-aos="fade-up" data-aos-delay="100">
+            <article class="event-card">
+              <div class="event-img">
+                <i class="bi bi-trophy event-fallback"></i>
+                <img src="assets/event5.jpg" class="img-fluid" alt="Eventify Fun Run 10K" loading="lazy" onerror="this.style.opacity=0">
+                <span class="event-tag">Olahraga</span>
+              </div>
+              <div class="event-body">
+                <h3 class="event-name">Eventify Fun Run 10K</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar3"></i> 6 Desember 2026</li>
+                  <li><i class="bi bi-clock"></i> 05.30 WIB</li>
+                  <li><i class="bi bi-geo-alt"></i> Gelora Bung Karno, Jakarta</li>
+                </ul>
+                <div class="event-foot">
+                  <span class="event-price">Rp 250.000</span>
+                  <button class="btn btn-sm btn-gold btn-detail"
+                    data-bs-toggle="modal" data-bs-target="#eventModal"
+                    data-title="Eventify Fun Run 10K" data-category="Olahraga"
+                    data-date="6 Desember 2026" data-time="05.30 WIB"
+                    data-venue="Gelora Bung Karno, Jakarta" data-price="Rp 250.000"
+                    data-img="assets/event5.jpg"
+                    data-start="20261206T053000" data-end="20261206T100000"
+                    data-desc="Lari 5K dan 10K dengan rute kota yang tertutup untuk kendaraan. Peserta mendapat jersey, medali finisher, dan akses ke area pemulihan dengan musik dan makanan ringan.">Detail</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 event-item" data-category="sosial" data-aos="fade-up" data-aos-delay="200">
+            <article class="event-card">
+              <div class="event-img">
+                <i class="bi bi-heart event-fallback"></i>
+                <img src="assets/event6.jpg" class="img-fluid" alt="Charity Night Berbagi Cahaya" loading="lazy" onerror="this.style.opacity=0">
+                <span class="event-tag">Sosial</span>
+              </div>
+              <div class="event-body">
+                <h3 class="event-name">Charity Night: Berbagi Cahaya</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar3"></i> 20 November 2026</li>
+                  <li><i class="bi bi-clock"></i> 18.30 WIB</li>
+                  <li><i class="bi bi-geo-alt"></i> Balai Kartini, Jakarta</li>
+                </ul>
+                <div class="event-foot">
+                  <span class="event-price">Donasi mulai Rp 100.000</span>
+                  <button class="btn btn-sm btn-gold btn-detail"
+                    data-bs-toggle="modal" data-bs-target="#eventModal"
+                    data-title="Charity Night: Berbagi Cahaya" data-category="Event Sosial"
+                    data-date="20 November 2026" data-time="18.30 WIB"
+                    data-venue="Balai Kartini, Jakarta" data-price="Donasi mulai Rp 100.000"
+                    data-img="assets/event6.jpg"
+                    data-start="20261120T183000" data-end="20261120T215000"
+                    data-desc="Malam penggalangan dana untuk beasiswa dan perpustakaan desa. Ada lelang karya seni, penampilan musik, dan cerita dari penerima manfaat tahun lalu.">Detail</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 event-item extra-event d-none" data-category="perusahaan" data-aos="fade-up">
+            <article class="event-card">
+              <div class="event-img">
+                <i class="bi bi-laptop event-fallback"></i>
+                <img src="assets/event7.jpg" class="img-fluid" alt="Tech Innovators Summit" loading="lazy" onerror="this.style.opacity=0">
+                <span class="event-tag">Perusahaan</span>
+              </div>
+              <div class="event-body">
+                <h3 class="event-name">Tech Innovators Meetup 2026</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar3"></i> 10 Januari 2027</li>
+                  <li><i class="bi bi-clock"></i> 10.00 WIB</li>
+                  <li><i class="bi bi-geo-alt"></i> BSD Green Office Park</li>
+                </ul>
+                <div class="event-foot">
+                  <span class="event-price">Rp 200.000</span>
+                  <button class="btn btn-sm btn-gold btn-detail"
+                    data-bs-toggle="modal" data-bs-target="#eventModal"
+                    data-title="Tech Innovators Meetup 2026" data-category="Event Perusahaan"
+                    data-date="10 Januari 2027" data-time="10.00 WIB"
+                    data-venue="BSD Green Office Park, Tangerang" data-price="Rp 200.000"
+                    data-img="assets/event7.jpg"
+                    data-start="20270110T100000" data-end="20270110T160000"
+                    data-desc="Temu komunitas pengembang software, AI enthusiast, dan startup founder. Diskusi interaktif mengenai teknologi AI masa depan.">Detail</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 event-item extra-event d-none" data-category="hiburan" data-aos="fade-up">
+            <article class="event-card">
+              <div class="event-img">
+                <i class="bi bi-mic event-fallback"></i>
+                <img src="assets/event8.jpg" class="img-fluid" alt="Indie Music Night" loading="lazy" onerror="this.style.opacity=0">
+                <span class="event-tag">Hiburan</span>
+              </div>
+              <div class="event-body">
+                <h3 class="event-name">Indie Music Showcase</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar3"></i> 24 Januari 2027</li>
+                  <li><i class="bi bi-clock"></i> 18.00 WIB</li>
+                  <li><i class="bi bi-geo-alt"></i> Mbloc Space, Jakarta</li>
+                </ul>
+                <div class="event-foot">
+                  <span class="event-price">Rp 120.000</span>
+                  <button class="btn btn-sm btn-gold btn-detail"
+                    data-bs-toggle="modal" data-bs-target="#eventModal"
+                    data-title="Indie Music Showcase" data-category="Hiburan &amp; Budaya"
+                    data-date="24 Januari 2027" data-time="18.00 WIB"
+                    data-venue="Mbloc Space, Jakarta" data-price="Rp 120.000"
+                    data-img="assets/event8.jpg"
+                    data-start="20270124T180000" data-end="20270124T230000"
+                    data-desc="Malam apresiasi musik lokal bersama band-band independen ternama dengan suasana intimate stage.">Detail</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 event-item extra-event d-none" data-category="pameran" data-aos="fade-up">
+            <article class="event-card">
+              <div class="event-img">
+                <i class="bi bi-brush event-fallback"></i>
+                <img src="assets/event9.jpg" class="img-fluid" alt="Art & Craft Expo" loading="lazy" onerror="this.style.opacity=0">
+                <span class="event-tag">Pameran</span>
+              </div>
+              <div class="event-body">
+                <h3 class="event-name">Art &amp; Craft Workshop Expo</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar3"></i> 5 Februari 2027</li>
+                  <li><i class="bi bi-clock"></i> 09.00 - 18.00 WIB</li>
+                  <li><i class="bi bi-geo-alt"></i> Senayan City Mall</li>
+                </ul>
+                <div class="event-foot">
+                  <span class="event-price">Rp 90.000</span>
+                  <button class="btn btn-sm btn-gold btn-detail"
+                    data-bs-toggle="modal" data-bs-target="#eventModal"
+                    data-title="Art &amp; Craft Workshop Expo" data-category="Pameran"
+                    data-date="5 Februari 2027" data-time="09.00 - 18.00 WIB"
+                    data-venue="Senayan City Mall, Jakarta" data-price="Rp 90.000"
+                    data-img="assets/event9.jpg"
+                    data-start="20270205T090000" data-end="20270205T180000"
+                    data-desc="Pameran karya seni terapan, kerajinan tangan lokal, serta workshop membuat keramik dan lukisan lanskap.">Detail</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 event-item extra-event d-none" data-category="olahraga" data-aos="fade-up">
+            <article class="event-card">
+              <div class="event-img">
+                <i class="bi bi-bicycle event-fallback"></i>
+                <img src="assets/event10.jpg" class="img-fluid" alt="Jakarta Charity Bike Ride" loading="lazy" onerror="this.style.opacity=0">
+                <span class="event-tag">Olahraga</span>
+              </div>
+              <div class="event-body">
+                <h3 class="event-name">Jakarta Charity Bike Ride</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar3"></i> 14 Februari 2027</li>
+                  <li><i class="bi bi-clock"></i> 06.00 WIB</li>
+                  <li><i class="bi bi-geo-alt"></i> Monas, Jakarta Pusat</li>
+                </ul>
+                <div class="event-foot">
+                  <span class="event-price">Rp 175.000</span>
+                  <button class="btn btn-sm btn-gold btn-detail"
+                    data-bs-toggle="modal" data-bs-target="#eventModal"
+                    data-title="Jakarta Charity Bike Ride" data-category="Olahraga"
+                    data-date="14 Februari 2027" data-time="06.00 WIB"
+                    data-venue="Monas, Jakarta Pusat" data-price="Rp 175.000"
+                    data-img="assets/event10.jpg"
+                    data-start="20270214T060000" data-end="20270214T110000"
+                    data-desc="Gowes santai keliling landmark kota Jakarta sejauh 25KM sekaligus berdonasi untuk yayasan anak penderita kanker.">Detail</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 event-item extra-event d-none" data-category="sosial" data-aos="fade-up">
+            <article class="event-card">
+              <div class="event-img">
+                <i class="bi bi-tree event-fallback"></i>
+                <img src="assets/event11.jpg" class="img-fluid" alt="Green Earth Campaign" loading="lazy" onerror="this.style.opacity=0">
+                <span class="event-tag">Sosial</span>
+              </div>
+              <div class="event-body">
+                <h3 class="event-name">Aksi Hijau: Penanaman Mangrove</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar3"></i> 28 Februari 2027</li>
+                  <li><i class="bi bi-clock"></i> 07.30 WIB</li>
+                  <li><i class="bi bi-geo-alt"></i> Pantai Indah Kapuk</li>
+                </ul>
+                <div class="event-foot">
+                  <span class="event-price">Gratis (Donasi Opsional)</span>
+                  <button class="btn btn-sm btn-gold btn-detail"
+                    data-bs-toggle="modal" data-bs-target="#eventModal"
+                    data-title="Aksi Hijau: Penanaman Mangrove" data-category="Event Sosial"
+                    data-date="28 Februari 2027" data-time="07.30 WIB"
+                    data-venue="Pantai Indah Kapuk, Jakarta" data-price="Gratis (Donasi Opsional)"
+                    data-img="assets/event11.jpg"
+                    data-start="20270228T073000" data-end="20270228T120000"
+                    data-desc="Kegiatan sosial pelestarian lingkungan pesisir pantai bersama komunitas peduli alam. Disediakan bibit tanaman dan peralatan lengkap.">Detail</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 event-item extra-event d-none" data-category="hiburan" data-aos="fade-up">
+            <article class="event-card">
+              <div class="event-img">
+                <i class="bi bi-film event-fallback"></i>
+                <img src="assets/event12.jpg" class="img-fluid" alt="Indie Short Film Festival" loading="lazy" onerror="this.style.opacity=0">
+                <span class="event-tag">Hiburan</span>
+              </div>
+              <div class="event-body">
+                <h3 class="event-name">Festival Film Pendek Independen</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar3"></i> 10 Maret 2027</li>
+                  <li><i class="bi bi-clock"></i> 13.00 WIB</li>
+                  <li><i class="bi bi-geo-alt"></i> CGV Grand Indonesia</li>
+                </ul>
+                <div class="event-foot">
+                  <span class="event-price">Rp 85.000</span>
+                  <button class="btn btn-sm btn-gold btn-detail"
+                    data-bs-toggle="modal" data-bs-target="#eventModal"
+                    data-title="Festival Film Pendek Independen" data-category="Hiburan &amp; Budaya"
+                    data-date="10 Maret 2027" data-time="13.00 WIB"
+                    data-venue="CGV Grand Indonesia, Jakarta" data-price="Rp 85.000"
+                    data-img="assets/event12.jpg"
+                    data-start="20270310T130000" data-end="20270310T210000"
+                    data-desc="Pemutaran 15 film pendek terbaik karya sineas muda tanah air, dilanjutkan dengan sesi tanya jawab bersama sutradara.">Detail</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <div class="text-center mt-5" data-aos="fade-up">
+          <button type="button" class="btn btn-outline-light btn-ghost btn-lg" id="btnLoadMore">
+            <i class="bi bi-plus-circle"></i> Tampilkan lebih banyak
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============PENGISI ACARA ============ -->
+<section id="pembicara" class="section sec-light">
+  <div class="container">
+    <div class="sec-head" data-aos="fade-up">
+      <h2 class="sec-title">Pembicara dan pengisi acara Gala Night</h2>
+      <p class="sec-text">Empat tokoh yang akan berbagi cerita dan tampil di panggung utama.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3" data-aos="zoom-in">
+        <div class="speaker-card" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#speakerModal" data-more="Alya memulai kariernya sebagai ilustrator lepas sebelum mendirikan Studio Lumen. Di Gala Night ia akan bercerita tentang membangun identitas visual untuk merek yang ingin terlihat mewah tanpa terasa kaku.">
+          <div class="speaker-avatar">
+            <img src="assets/profil1.jpg" alt="Alya Narendra" class="speaker-img">
+          </div>
+          <h3>Alya Narendra</h3>
+          <p class="speaker-role">Pendiri, Studio Lumen</p>
+          <p class="speaker-bio">Desainer yang membangun studio kreatif dengan klien di tiga benua.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+        <div class="speaker-card" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#speakerModal" data-more="Raka telah mendampingi puluhan startup kreator sejak tahap awal. Di panggung ia membahas cara memilih mitra bisnis, mengelola pertumbuhan, dan tetap setia pada visi saat peluang datang bertubi-tubi.">
+          <div class="speaker-avatar">
+            <img src="assets/profil2.jpg" alt="Raka Pradipta" class="speaker-img">
+          </div>
+          <h3>Alexis Ohanian</h3>
+          <p class="speaker-role">Pendiri & Pimpinan 776</p>
+          <p class="speaker-bio">Investor tahap awal yang fokus pada startup kreator dan ekonomi kreatif.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+        <div class="speaker-card" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#speakerModal" data-more="Salsa menulis lagu-lagunya sendiri dan dikenal lewat aransemen akustik yang hangat. Malam ini ia membawakan set pembuka dan satu lagu baru yang belum pernah dimainkan di panggung mana pun.">
+          <div class="speaker-avatar">
+            <img src="assets/profil3.jpg" alt="Salsa Maheswari" class="speaker-img">
+          </div>
+          <h3>Shawn Mendes</h3>
+          <p class="speaker-role">Penyanyi dan Penulis Lagu</p>
+          <p class="speaker-bio">Membawakan set akustik pembuka dengan lagu-lagu dari album terbarunya.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+        <div class="speaker-card" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#speakerModal" data-more="Dimas sudah lebih dari sepuluh tahun mengkurasi pameran seni rupa. Ia memandu sesi lelang dan menjelaskan cerita di balik setiap karya, supaya tamu paham apa yang mereka tawar.">
+          <div class="speaker-avatar">
+            <img src="assets/profil4.jpg" alt="Dimas Wicaksono" class="speaker-img">
+          </div>
+          <h3>Arsenio Kenzie </h3>
+          <p class="speaker-role">Kurator Seni</p>
+          <p class="speaker-bio">Memandu sesi lelang karya seni dan bercerita tentang koleksi malam ini.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION GALERI EVENT ============ -->
+<section id="galeri" class="section sec-dark">
+  <div class="container">
+    <div class="sec-head text-center" data-aos="fade-up">
+      <h2 class="sec-title">Galeri Acara</h2>
+      <p class="sec-text mx-auto">Momen-momen keseruan dan kehangatan di event-event kami sebelumnya.</p>
+    </div>
+    <div class="row g-4 gallery-grid">
+      <div class="col-6 col-md-4" data-aos="zoom-in">
+        <div class="gallery-card">
+          <img src="assets/galeri1.jpg" alt="Malam Gala" class="img-fluid">
+          <div class="gallery-overlay"><i class="bi bi-search"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="100">
+        <div class="gallery-card">
+          <img src="assets/galeri2.jpg" alt="Panggung Konser" class="img-fluid">
+          <div class="gallery-overlay"><i class="bi bi-search"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="gallery-card">
+          <img src="assets/galeri6.jpg" alt="Konferensi" class="img-fluid">
+          <div class="gallery-overlay"><i class="bi bi-search"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4" data-aos="zoom-in">
+        <div class="gallery-card">
+          <img src="assets/galeri3.jpg" alt="Networking" class="img-fluid">
+          <div class="gallery-overlay"><i class="bi bi-search"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="100">
+        <div class="gallery-card">
+          <img src="assets/galeri4.jpg" alt="Festival Musik" class="img-fluid">
+          <div class="gallery-overlay"><i class="bi bi-search"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="gallery-card">
+          <img src="assets/galeri5.jpg" alt="Pesta Komunitas" class="img-fluid">
+          <div class="gallery-overlay"><i class="bi bi-search"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- ============SUSUNAN ACARA ============ -->
+    <section id="rundown" class="section sec-dark">
+      <div class="container">
+        <div class="sec-head" data-aos="fade-up">
+          <h2 class="sec-title">Susunan acara Gala Night</h2>
+          <p class="sec-text">Dari pintu dibuka sampai penutup, ini urutan malamnya.</p>
+        </div>
+        <div class="timeline">
+          <div class="tl-item" data-aos="fade-right"><span class="tl-time">18.00</span><div class="tl-card"><h3>Registrasi dan welcome drink</h3><p>Tunjukkan tiket digitalmu dan nikmati minuman pembuka di lobi.</p></div></div>
+          <div class="tl-item" data-aos="fade-left"><span class="tl-time">19.00</span><div class="tl-card"><h3>Pembukaan dan sambutan</h3><p>Sambutan dari penyelenggara dan pemutaran video retrospektif tahun ini.</p></div></div>
+          <div class="tl-item" data-aos="fade-right"><span class="tl-time">19.30</span><div class="tl-card"><h3>Jamuan makan malam</h3><p>Hidangan tiga tahap diiringi musik live.</p></div></div>
+          <div class="tl-item" data-aos="fade-left"><span class="tl-time">20.30</span><div class="tl-card"><h3>Penganugerahan</h3><p>Lima kategori penghargaan untuk kreator dan komunitas pilihan.</p></div></div>
+          <div class="tl-item" data-aos="fade-right"><span class="tl-time">21.30</span><div class="tl-card"><h3>Penampilan Salsa Maheswari</h3><p>Set akustik penutup di panggung utama.</p></div></div>
+          <div class="tl-item" data-aos="fade-left"><span class="tl-time">22.30</span><div class="tl-card"><h3>Penutupan dan foto bersama</h3><p>Sesi foto di photo wall dan pembagian goodie bag.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOKASI ============ -->
+    <section id="lokasi" class="section sec-light">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5" data-aos="fade-right">
+            <h2 class="sec-title">Lokasi Gala Night</h2>
+            <p class="sec-text">Hotel Indonesia Kempinski, Jl. M.H. Thamrin No. 1, Jakarta Pusat. Ballroom ada di lantai dasar, dekat lobi utama.</p>
+            <ul class="info-list">
+              <li><i class="bi bi-train-front"></i> Stasiun MRT Bundaran HI berjarak sekitar 3 menit jalan kaki.</li>
+              <li><i class="bi bi-car-front"></i> Parkir tersedia di basement dan valet di pintu utama.</li>
+              <li><i class="bi bi-signpost-2"></i> Ikuti papan Eventify di lobi untuk menuju ballroom.</li>
+            </ul>
+            <a class="btn btn-dark-solid mt-2" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Indonesia+Kempinski+Jakarta"><i class="bi bi-map"></i> Buka di Google Maps</a>
+          </div>
+          <div class="col-lg-7" data-aos="fade-left">
+            <div class="map-wrap">
+              <iframe title="Peta lokasi Hotel Indonesia Kempinski Jakarta" src="https://www.google.com/maps?q=Hotel+Indonesia+Kempinski+Jakarta&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DRESS CODE / PROTOKOL ============ -->
+    <section id="panduan" class="section sec-dark">
+      <div class="container">
+        <div class="sec-head" data-aos="fade-up">
+          <h2 class="sec-title">Dress code dan protokol acara</h2>
+          <p class="sec-text">Biar semua nyaman dan malamnya berjalan lancar.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-6" data-aos="fade-up">
+            <div class="guide-card">
+              <h3><i class="bi bi-person-standing-dress"></i> Dress code: Black and Gold</h3>
+              <p>Pakai busana formal dengan warna hitam, emas, atau putih. Gaun malam, jas, atau batik formal juga boleh.</p>
+              <div class="swatches">
+                <span class="swatch swatch-black" title="Charcoal Black"></span>
+                <span class="swatch swatch-gold" title="Warm Gold"></span>
+                <span class="swatch swatch-white" title="Pure White"></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="guide-card">
+              <h3><i class="bi bi-shield-check"></i> Protokol acara</h3>
+              <ul class="guide-list">
+                <li>Tiket digital dan identitas diri dicek di pintu masuk.</li>
+                <li>Gunakan masker jika kamu sedang batuk atau pilek.</li>
+                <li>Hand sanitizer tersedia di setiap area.</li>
+                <li>Foto dan video diperbolehkan, kecuali saat sesi penganugerahan.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- ============SPONSOR / PARTNER ============ -->
+<section id="sponsor" class="section sec-light">
+  <div class="container">
+    <div class="sec-head text-center" data-aos="fade-up">
+      <h2 class="sec-title">Didukung oleh brand terbaik</h2>
+    </div>
+    <div class="row g-3 text-center align-items-center">
+      <div class="col-6 col-md-3" data-aos="flip-up">
+        <div class="sponsor-box">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" class="sponsor-logo">
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="100">
+        <div class="sponsor-box">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike" class="sponsor-logo">
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="200">
+        <div class="sponsor-box">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" class="sponsor-logo">
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="300">
+        <div class="sponsor-box">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Adidas" class="sponsor-logo">
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="flip-up">
+        <div class="sponsor-box">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify" class="sponsor-logo" style="max-height: 40px;">
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="100">
+        <div class="sponsor-box">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple" class="sponsor-logo" style="max-height: 40px;">
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="200">
+        <div class="sponsor-box">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="sponsor-logo">
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="300">
+        <div class="sponsor-box">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg" alt="BMW" class="sponsor-logo" style="max-height: 45px;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- ============FAQ ============ -->
+    <section id="faq" class="section sec-dark">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="sec-head text-center" data-aos="fade-up">
+              <h2 class="sec-title">Pertanyaan yang sering ditanyakan</h2>
+            </div>
+            <div class="accordion faq-accordion" id="faqAccordion" data-aos="fade-up">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">Bagaimana cara mendapatkan tiket?</button></h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">Isi formulir pendaftaran di bagian Daftar. Konfirmasi dan tiket digital akan dikirim ke email yang kamu masukkan.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">Apakah tiket bisa dikembalikan?</button></h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Tiket bisa dialihkan ke orang lain sampai tiga hari sebelum acara. Pengembalian dana hanya berlaku jika acara dibatalkan penyelenggara.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">Boleh membawa teman?</button></h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Boleh. Isi jumlah tamu pada formulir pendaftaran, maksimal lima orang per pendaftaran.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">Apakah ada makanan untuk vegetarian?</button></h3>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Ada. Tulis kebutuhan makananmu di kolom catatan saat mendaftar agar panitia bisa menyiapkannya.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false">Bagaimana jika aku terlambat?</button></h3>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Pintu ballroom tetap terbuka sampai jam 20.00. Setelah itu, tamu masuk saat jeda antar sesi.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============REGISTRASI============ -->
+    <section id="daftar" class="section rsvp-sec">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-7">
+            <div class="form-panel" data-aos="zoom-in">
+              <h2 class="sec-title text-center">Daftar sekarang</h2>
+              <p class="sec-text text-center">Isi data di bawah untuk mengamankan tempatmu.</p>
+              <form id="rsvpForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="rsvpName" class="form-label">Nama lengkap</label>
+                    <input type="text" class="form-control" id="rsvpName" required minlength="3" placeholder="Nama sesuai identitas">
+                    <div class="invalid-feedback">Isi nama lengkap, minimal 3 huruf.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="rsvpEmail" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="rsvpEmail" required placeholder="nama@email.com">
+                    <div class="invalid-feedback">Isi email yang valid.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="rsvpOrg" class="form-label">Instansi atau komunitas</label>
+                    <input type="text" class="form-control" id="rsvpOrg" required placeholder="Kampus, kantor, atau komunitas">
+                    <div class="invalid-feedback">Isi instansi atau komunitasmu.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="rsvpEvent" class="form-label">Event yang diikuti</label>
+                     
+<select class="form-select" id="rsvpEvent" required>
+  <option value="" selected disabled>Pilih event</option>
+  <option>Eventify Gala Night 2026</option>
+  <option>Indonesia Business Summit 2026</option>
+  <option>Aurum Jewelry &amp; Fashion Expo</option>
+  <option>Nada Senja Live Concert</option>
+  <option>Festival Budaya Nusantara</option>
+  <option>Eventify Fun Run 10K</option>
+  <option>Charity Night: Berbagi Cahaya</option>
+  <option>Tech Innovators Meetup 2026</option>
+  <option>Indie Music Showcase</option>
+  <option>Art &amp; Craft Workshop Expo</option>
+  <option>Jakarta Charity Bike Ride</option>
+  <option>Aksi Hijau: Penanaman Mangrove</option>
+  <option>Festival Film Pendek Independen</option>
+</select>
+                    <div class="invalid-feedback">Pilih salah satu event.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="rsvpGuests" class="form-label">Jumlah tamu*</label>
+                    <input type="number" class="form-control" id="rsvpGuests" min="1" max="5" value="1" required>
+                    <div class="invalid-feedback">Jumlah tamu antara 1 sampai 5.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <span class="form-label d-block">Konfirmasi kehadiran</span>
+                    <div class="form-check form-check-inline mt-2">
+                      <input class="form-check-input" type="radio" name="rsvpAttend" id="attendYes" value="Hadir" checked>
+                      <label class="form-check-label" for="attendYes">Hadir</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="rsvpAttend" id="attendNo" value="Tidak hadir">
+                      <label class="form-check-label" for="attendNo">Tidak hadir</label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="rsvpTicket" class="form-label">Tiket dipilih*</label>
+                    <input type="text" class="form-control" id="rsvpTicket" readonly placeholder="Pilih lewat tombol Pilih tiket" style="cursor: pointer;">
+                  </div>
+                  <!-- Opsi Pembayaran Tambahan -->
+                  <div class="col-md-6">
+                    <label for="rsvpPayment" class="form-label">Metode Pembayaran*</label>
+                    <select class="form-select" id="rsvpPayment" required>
+                      <option value="" selected disabled>Pilih metode pembayaran</option>
+                      <option value="QRIS">QRIS (BCA, Mandiri, GoPay, OVO, ShopeePay)</option>
+                      <option value="Virtual Account BCA">Virtual Account BCA</option>
+                      <option value="Virtual Account Mandiri">Virtual Account Mandiri</option>
+                      <option value="Virtual Account BNI">Virtual Account BNI</option>
+                      <option value="Virtual Account BRI">Virtual Account BRI</option>
+                      <option value="Kartu Kredit / Debit">Kartu Kredit / Debit</option>
+                      <option value="E-Wallet (GoPay / OVO / Dana)">E-Wallet (GoPay / OVO / Dana)</option>
+                      <option value="Bayar di Tempat (OTR)">Bayar di Tempat (On the spot)</option>
+                    </select>
+                    <div class="invalid-feedback">Pilih salah satu metode pembayaran.</div>
+                  </div>
+                  <div class="col-md-12">
+                    <label for="rsvpNote" class="form-label">Catatan (opsional)</label>
+                    <input type="text" class="form-control" id="rsvpNote" maxlength="120" placeholder="Misalnya kebutuhan makanan">
+                  </div>
+                  <div class="col-12">
+                    <div class="auth-note d-none" id="rsvpAuthNote">
+                      <i class="bi bi-lock"></i> Tiket hanya bisa dipesan dengan akun.
+                      <button type="button" class="link-gold" id="rsvpOpenAuth">Daftar atau masuk</button>
+                    </div>
+                    <button type="submit" class="btn btn-gold btn-lg w-100">Kirim pendaftaran</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UCAPAN & DOA ============ -->
+    <section id="ucapan" class="section sec-light">
+      <div class="container">
+        <div class="sec-head text-center" data-aos="fade-up">
+          <h2 class="sec-title">Ucapan dan harapan</h2>
+          <p class="sec-text mx-auto">Tulis pesan untuk penyelenggara dan sesama peserta.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-5" data-aos="fade-right">
+            <form id="wishForm" class="wish-form" novalidate>
+              <label for="wishName" class="form-label">Nama</label>
+              <input type="text" class="form-control" id="wishName" required placeholder="Namamu">
+              <label for="wishMsg" class="form-label mt-3">Pesan</label>
+              <textarea class="form-control" id="wishMsg" rows="4" required maxlength="200" placeholder="Tulis ucapan atau harapanmu"></textarea>
+              <div class="invalid-feedback" id="wishError">Isi nama dan pesan dulu.</div>
+              <button type="submit" class="btn btn-dark-solid w-100 mt-3">Kirim ucapan</button>
+            </form>
+          </div>
+          <div class="col-lg-7" data-aos="fade-left">
+            <div id="wishList" class="wish-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <a class="brand-logo footer-brand" href="#home"><i class="bi bi-stars"></i> Eventify</a>
+          <p class="footer-text">Platform event untuk generasi yang suka berkumpul. Dari gala dinner sampai fun run.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3 class="footer-title">Kontak</h3>
+          <ul class="footer-list">
+            <li><i class="bi bi-envelope"></i> halo@eventify.id</li>
+            <li><i class="bi bi-telephone"></i> +62 21 5555 0123</li>
+            <li><i class="bi bi-geo-alt"></i> Jakarta, Indonesia</li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h3 class="footer-title">Ikuti kami</h3>
+          <div class="social">
+            <a href="https://www.instagram.com/edaranevent/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.tiktok.com/@event.indonesia_" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+            <a href="https://www.youtube.com/" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="https://x.com/home?lang=id" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Eventify. Hak cipta dilindungi.</span>
+        <span>Dibuat untuk proyek magang Gamelab Indonesia. Foto oleh Unsplash.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL DETAIL EVENT ============ -->
+  <div class="modal fade" id="eventModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-eventify">
+        <div class="modal-img"><img id="modalImg" src="" alt="" class="img-fluid"></div>
+        <div class="modal-body">
+          <span class="badge-gold" id="modalCategory"></span>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p id="modalDesc" class="sec-text"></p>
+          <ul class="event-meta">
+            <li><i class="bi bi-calendar3"></i> <span id="modalDate"></span></li>
+            <li><i class="bi bi-clock"></i> <span id="modalTime"></span></li>
+            <li><i class="bi bi-geo-alt"></i> <span id="modalVenue"></span></li>
+            <li><i class="bi bi-ticket-perforated"></i> <span id="modalPrice"></span></li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Tutup</button>
+          <button type="button" class="btn btn-ghost" id="btnCalendar"><i class="bi bi-calendar-plus"></i> Simpan ke kalender</button>
+          <a href="#daftar" class="btn btn-gold" id="btnModalRegister" data-bs-dismiss="modal">Daftar event ini</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL PILIH TIKET ============ -->
+  <div class="modal fade" id="ticketModal" tabindex="-1" aria-labelledby="ticketTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content modal-eventify">
+        <div class="modal-header border-0">
+          <div>
+            <span class="badge-gold">Eventify Gala Night 2026</span>
+            <h2 class="modal-title" id="ticketTitle">Pilih tiketmu</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <label class="tier">
+            <input type="radio" name="tier" value="Regular" data-price="750000" checked>
+            <span class="tier-card">
+              <span><span class="tier-name">Regular</span><span class="tier-desc">Kursi umum dan makan malam tiga tahap.</span></span>
+              <span class="tier-price">Rp 750.000</span>
+            </span>
+          </label>
+          <label class="tier">
+            <input type="radio" name="tier" value="VIP" data-price="1500000">
+            <span class="tier-card">
+              <span><span class="tier-name">VIP</span><span class="tier-desc">Kursi barisan depan, welcome drink premium, goodie bag.</span></span>
+              <span class="tier-price">Rp 1.500.000</span>
+            </span>
+          </label>
+          <label class="tier">
+            <input type="radio" name="tier" value="Gold Table" data-price="3000000">
+            <span class="tier-card">
+              <span><span class="tier-name">Gold Table</span><span class="tier-desc">Meja eksklusif, akses lounge, sesi bertemu pembicara.</span></span>
+              <span class="tier-price">Rp 3.000.000</span>
+            </span>
+          </label>
+          <div class="qty-row">
+            <span>Jumlah tiket</span>
+            <div class="qty">
+              <button type="button" class="qty-btn" id="qtyMinus" aria-label="Kurangi jumlah"><i class="bi bi-dash"></i></button>
+              <output id="ticketQty" aria-live="polite">1</output>
+              <button type="button" class="qty-btn" id="qtyPlus" aria-label="Tambah jumlah"><i class="bi bi-plus"></i></button>
+            </div>
+          </div>
+          <div class="ticket-total"><span>Total</span><strong id="ticketTotal">Rp 750.000</strong></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-gold" id="btnTicketContinue">Lanjut daftar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL PROFIL PEMBICARA ============ -->
+  <div class="modal fade" id="speakerModal" tabindex="-1" aria-labelledby="speakerName" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-eventify text-center">
+        <div class="modal-header border-0 pb-0">
+          <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <div class="speaker-avatar" id="speakerInitials"></div>
+          <h2 class="modal-title" id="speakerName"></h2>
+          <p class="speaker-role-dark" id="speakerRole"></p>
+          <p class="sec-text mx-auto" id="speakerBio"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL LIGHTBOX GALERI ============ -->
+  <div class="modal fade" id="lightboxModal" tabindex="-1" aria-label="Foto galeri" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content lightbox-content">
+        <button type="button" class="btn-close lightbox-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        <img id="lightboxImg" src="" alt="" class="img-fluid">
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL SUKSES RSVP ============ -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-eventify text-center">
+        <div class="modal-body p-5">
+          <i class="bi bi-check-circle success-icon"></i>
+          <h2 class="modal-title" id="successTitle">Pendaftaran terkirim</h2>
+          <p class="sec-text mx-auto" id="successText"></p>
+          <div id="successTicket" class="d-none">
+            <div class="qr-ticket">
+              <div class="qr-box" id="successQr"></div>
+              <p class="qr-code-text" id="successCode"></p>
+              <p class="qr-meta" id="successMeta"></p>
+              <p class="qr-hint">Tunjukkan QR ini di pintu masuk.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 justify-content-center mb-3">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnDownloadQr"><i class="bi bi-download"></i> Unduh QR</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnViewTickets"><i class="bi bi-ticket-perforated"></i> Tiket saya</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-gold mt-2" data-bs-dismiss="modal">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL PROMO (muncul sekali per sesi) ============ -->
+  <div class="modal fade" id="welcomeModal" tabindex="-1" aria-labelledby="welcomeTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-eventify text-center">
+        <div class="modal-header border-0 pb-0">
+          <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body pt-0 px-4 pb-4">
+          <span class="badge-gold">Early bird</span>
+          <h2 class="modal-title" id="welcomeTitle">Hemat 10% untuk Gala Night</h2>
+          <p class="sec-text mx-auto">Daftar sebelum 30 November 2026 dan pakai kode <strong class="promo-code">EVENTIFY10</strong> saat konfirmasi.</p>
+          <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <button type="button" class="btn btn-gold" id="btnWelcomeTicket">Lihat tiket</button>
+            <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Nanti saja</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL DAFTAR / MASUK AKUN ============ -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-eventify">
+        <div class="modal-header border-0">
+          <div>
+            <span class="badge-gold">Akun Eventify</span>
+            <h2 class="modal-title" id="authTitle">Daftar atau masuk</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <p class="auth-notice d-none" id="authNotice" role="status"></p>
+          <ul class="nav nav-pills auth-tabs mb-4" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="tabRegister" data-bs-toggle="pill" data-bs-target="#paneRegister" type="button" role="tab" aria-controls="paneRegister" aria-selected="true">Daftar</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="tabLogin" data-bs-toggle="pill" data-bs-target="#paneLogin" type="button" role="tab" aria-controls="paneLogin" aria-selected="false">Masuk</button></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="paneRegister" role="tabpanel" aria-labelledby="tabRegister">
+              <form id="registerForm" novalidate>
+                <div class="mb-3">
+                  <label for="registerName" class="form-label">Nama lengkap</label>
+                  <input type="text" class="form-control" id="registerName" autocomplete="name" placeholder="Nama kamu">
+                  <div class="invalid-feedback">Isi nama lengkap, minimal 3 huruf.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="registerEmail" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="registerEmail" autocomplete="email" placeholder="nama@email.com">
+                  <div class="invalid-feedback">Isi email yang valid.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="registerPass" class="form-label">Kata sandi</label>
+                  <input type="password" class="form-control" id="registerPass" autocomplete="new-password" placeholder="Minimal 6 karakter">
+                  <div class="invalid-feedback">Kata sandi minimal 6 karakter.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="registerPass2" class="form-label">Ulangi kata sandi</label>
+                  <input type="password" class="form-control" id="registerPass2" autocomplete="new-password" placeholder="Ketik ulang kata sandi">
+                  <div class="invalid-feedback">Kata sandi tidak sama.</div>
+                </div>
+                <p class="auth-error d-none" id="registerError" role="alert"></p>
+                <button type="submit" class="btn btn-gold w-100">Buat akun</button>
+              </form>
+            </div>
+            <div class="tab-pane fade" id="paneLogin" role="tabpanel" aria-labelledby="tabLogin">
+              <form id="loginForm" novalidate>
+                <div class="mb-3">
+                  <label for="loginEmail" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="loginEmail" autocomplete="email" placeholder="nama@email.com">
+                  <div class="invalid-feedback">Isi email yang valid.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="loginPass" class="form-label">Kata sandi</label>
+                  <input type="password" class="form-control" id="loginPass" autocomplete="current-password" placeholder="Kata sandimu">
+                  <div class="invalid-feedback">Isi kata sandi.</div>
+                </div>
+                <p class="auth-error d-none" id="loginError" role="alert"></p>
+                <button type="submit" class="btn btn-gold w-100">Masuk</button>
+              </form>
+            </div>
+          </div>
+          <p class="auth-hint">Versi demo: data akun dan tiket disimpan di browser ini saja.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- ============ MODAL AKUN SAYA + TIKET QR ============ -->
+  <div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content modal-eventify">
+        <div class="modal-header border-0">
+          <div>
+            <span class="badge-gold" id="accountEmail"></span>
+            <h2 class="modal-title" id="accountTitle">Akun saya</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <p class="sec-text" id="accountHello"></p>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <button type="button" class="btn btn-gold btn-sm" id="btnOrderMore"><i class="bi bi-ticket-perforated"></i> Pesan tiket lagi</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnLogout"><i class="bi bi-box-arrow-right"></i> Keluar</button>
+          </div>
+          
+          <h3 class="account-sub">Event yang Disukai (Favorit)</h3>
+          <div id="accountBookmarksList" class="mb-4"></div>
+
+          <h3 class="account-sub">Tiket saya</h3>
+          <div id="ticketList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 start-0 p-3">
+    <div id="appToast" class="toast toast-eventify" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg"></div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+      </div>
+    </div>
+  </div>
+
+  <button id="toTop" class="to-top" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script (2).js"></script>
+</body>
+</html>
